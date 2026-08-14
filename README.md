@@ -43,11 +43,22 @@ La aplicación ya cuenta con una APK funcional y se encuentra en pruebas en disp
 
 ## Capturas
 
-Aquí se agregarán imágenes de:
-- Pantalla principal
-- Nuevo presupuesto
-- Historial
-- PDF generado
+### Pantalla principal
+<img src="docs/screenshots/01_inicio.jpeg" width="300">
+
+### Creacion de presupuesto
+<img src="docs/screenshots/02_nuevo_presupuesto.jpeg" width="300">
+
+### Conceptos y totales
+<img src="docs/screenshots/02_nuevo_presupuestoII.jpeg" width="300">
+
+### Historial
+<img src="docs/screenshots/04_historial.jpeg" width="300">
+
+### PDF generado
+<img src="docs/screenshots/03_PDF.jpeg" width="500">
+
+
 - Excel generado
 
 ## Autor
