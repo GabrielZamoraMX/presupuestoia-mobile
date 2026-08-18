@@ -450,6 +450,7 @@ class _NuevoPresupuestoScreenState extends State<NuevoPresupuestoScreen> {
 
               DropdownButtonFormField<String>(
                 initialValue: unidadSeleccionada,
+                isExpanded: true,
                 decoration: const InputDecoration(labelText: 'Unidad'),
                 items: const [
                   DropdownMenuItem(value: 'PZA', child: Text('Pieza (PZA)')),
@@ -519,40 +520,52 @@ class _NuevoPresupuestoScreenState extends State<NuevoPresupuestoScreen> {
                   child: Column(
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Subtotal'),
-                          Text('\$${subtotal.toStringAsFixed(2)}'),
+                          const Expanded(child: Text('Subtotal')),
+                          Flexible(
+                            child: Text(
+                              '\$${subtotal.toStringAsFixed(2)}',
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
                         ],
                       ),
 
                       const SizedBox(height: 8),
 
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('IVA (${_ivaTexto()}%)'),
-                          Text('\$${iva.toStringAsFixed(2)}'),
+                          Expanded(child: Text('IVA (${_ivaTexto()}%)')),
+                          Flexible(
+                            child: Text(
+                              '\$${iva.toStringAsFixed(2)}',
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
                         ],
                       ),
 
                       const Divider(height: 24),
 
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'TOTAL',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 17,
+                          const Expanded(
+                            child: Text(
+                              'TOTAL',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 17,
+                              ),
                             ),
                           ),
-                          Text(
-                            '\$${total.toStringAsFixed(2)}',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 17,
+                          Flexible(
+                            child: Text(
+                              '\$${total.toStringAsFixed(2)}',
+                              textAlign: TextAlign.end,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 17,
+                              ),
                             ),
                           ),
                         ],
@@ -570,39 +583,46 @@ class _NuevoPresupuestoScreenState extends State<NuevoPresupuestoScreen> {
                   final concepto = entrada.value;
 
                   return Card(
-                    child: ListTile(
-                      title: Text('${indice + 1}. ${concepto['concepto']}'),
-
-                      subtitle: Text(
-                        '${concepto['cantidad']} '
-                        '${concepto['unidad']}'
-                        '  •  \$${concepto['precio'].toStringAsFixed(2)}',
-                      ),
-
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 8, 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
+                          Text('${indice + 1}. ${concepto['concepto']}'),
+                          const SizedBox(height: 6),
                           Text(
-                            '\$${concepto['total'].toStringAsFixed(2)}',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            '${concepto['cantidad']} '
+                            '${concepto['unidad']}'
+                            '  •  \$${concepto['precio'].toStringAsFixed(2)}',
                           ),
-
-                          const SizedBox(width: 8),
-
-                          IconButton(
-                            icon: const Icon(Icons.edit_outlined),
-                            tooltip: 'Editar',
-                            onPressed: () {
-                              editarConcepto(indice);
-                            },
-                          ),
-
-                          IconButton(
-                            icon: const Icon(Icons.delete_outline),
-                            tooltip: 'Eliminar',
-                            onPressed: () {
-                              eliminarConcepto(indice);
-                            },
+                          const SizedBox(height: 8),
+                          Wrap(
+                            alignment: WrapAlignment.end,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 4,
+                            runSpacing: 4,
+                            children: [
+                              Text(
+                                '\$${concepto['total'].toStringAsFixed(2)}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.edit_outlined),
+                                tooltip: 'Editar',
+                                onPressed: () {
+                                  editarConcepto(indice);
+                                },
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline),
+                                tooltip: 'Eliminar',
+                                onPressed: () {
+                                  eliminarConcepto(indice);
+                                },
+                              ),
+                            ],
                           ),
                         ],
                       ),
