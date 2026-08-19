@@ -53,8 +53,12 @@ La aplicación ya cuenta con una APK funcional y se encuentra en pruebas en disp
 
 ### Configuración del negocio
 
+El usuario puede registrar los datos de su negocio, seleccionar un logotipo desde el dispositivo y definir el porcentaje de IVA que se utilizara en sus presupuestos
+
 <img src="docs/screenshots/02_configuracion_datos.png" width="300">
 <img src="docs/screenshots/03_configuracion_presupuesto.png" width="300">
+
+*La configuracion se almacena localmente y se utiliza para personalizar los documentos generados.*
 
 ### Creación de presupuestos
 
@@ -66,7 +70,11 @@ La aplicación ya cuenta con una APK funcional y se encuentra en pruebas en disp
 
 ### Historial
 
+Los presupuestos creados quedan almacenados localmente y pueden consultarse posteriormente. Desde el historial es posible uscar, abrir, duplicar o eliminar registros.
+
 <img src="docs/screenshots/06_historial.png" width="300">
+
+*Las modificaciones realizadas desde el historial generan revisiones del folio original.*
 
 ## Autor
 
