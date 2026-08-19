@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.gabrielzamora.presupuestoia"
+    namespace = "com.example.presupuestoia_mobile"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
