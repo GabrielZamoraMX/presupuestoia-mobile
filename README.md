@@ -1,6 +1,8 @@
 # PresupuestoIA
 
-Aplicación móvil desarrollada con Flutter y Dart para la creación, administración y exportación de presupuestos de Carpintería ROAL.
+Aplicación móvil desarrollada con Flutter y Dart para crear, administrar y exportar presupuestos profesionales desde dispositivos Android.
+
+PresupuestoIA permite personalizar los datos del negocio, logotipo, porcentaje de IVA y prefijo de folios, además de generar documentos PDF y Excel y mantener un historial local de presupuestos.
 
 ## Problema
 
@@ -43,23 +45,26 @@ La aplicación ya cuenta con una APK funcional y se encuentra en pruebas en disp
 
 ## Capturas
 
-### Pantalla principal
-<img src="docs/screenshots/01_inicio.jpeg" width="300">
+### Inicio
 
-### Creacion de presupuesto
-<img src="docs/screenshots/02_nuevo_presupuesto.jpeg" width="300">
+<img src="docs/screenshots/01_inicio_generico.png" width="300">
 
-### Conceptos y totales
-<img src="docs/screenshots/02_nuevo_presupuestoII.jpeg" width="300">
+### Configuración del negocio
+
+<img src="docs/screenshots/02_configuracion_datos.png" width="300">
+<img src="docs/screenshots/03_configuracion_presupuesto.png" width="300">
+
+### Creación de presupuestos
+
+<img src="docs/screenshots/04_nuevo_presupuesto.png" width="300">
+
+### Conceptos y exportación
+
+<img src="docs/screenshots/05_conceptos_exportar.png" width="300">
 
 ### Historial
-<img src="docs/screenshots/04_historial.jpeg" width="300">
 
-### PDF generado
-<img src="docs/screenshots/03_PDF.jpeg" width="500">
-
-
-- Excel generado
+<img src="docs/screenshots/06_historial.png" width="300">
 
 ## Autor
 
