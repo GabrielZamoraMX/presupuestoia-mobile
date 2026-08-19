@@ -12,14 +12,16 @@ PresupuestoIA nace como una solución para centralizar la captura de informació
 
 ## Funcionalidades
 
+- Configuración personalizada del negocio
+- Selección de logotipo desde el dispositivo
+- Prefijo configurable de 3 letras para folios
 - Creación y edición de presupuestos
-- Historial con búsqueda
-- Folios automáticos y control de revisiones
+- Control de revisiones
+- Historial y búsqueda
 - Duplicación de presupuestos
-- Configuración de datos de la empresa
 - Generación de PDF
 - Exportación a Excel
-- Compartir documentos
+- Tutorial inicial de uso
 - Persistencia local con SQLite
 
 ## Tecnologías
