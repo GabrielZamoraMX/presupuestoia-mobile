@@ -9,6 +9,8 @@ class Configuracion {
   final String telefono;
   final double ivaPorcentaje;
   final String leyenda;
+  final String logoPath;
+  final String prefijoFolio;
 
   const Configuracion({
     this.id = 1,
@@ -21,23 +23,23 @@ class Configuracion {
     required this.telefono,
     required this.ivaPorcentaje,
     required this.leyenda,
+    required this.logoPath,
+    required this.prefijoFolio,
   });
 
   factory Configuracion.defaults() {
     return const Configuracion(
-      empresa: 'CARPINTERÍA ROAL',
-      responsable1: 'Mtro. Rosalio Alba Alvarado',
-      responsable2: 'Angelica Argelia Alba Corzas',
-      rfc: 'AACA020410QB8',
-      direccion:
-          'Priv. Rio de Janeiro 15509, Ampliación Playas del Sur, Puebla',
-      correo: 'carpinteriaroal@gmail.com',
-      telefono: '2222 755137',
+      empresa: '',
+      responsable1: '',
+      responsable2: '',
+      rfc: '',
+      direccion: '',
+      correo: '',
+      telefono: '',
       ivaPorcentaje: 16,
-      leyenda:
-          'TODOS LOS CONCEPTOS CONTEMPLAN HERRAMIENTAS, MANO DE OBRA Y '
-          'TODO LO NECESARIO PARA SU CORRECTA EJECUCIÓN. CUALQUIER '
-          'ADICIONAL SE COBRARÁ SOBRE EL PRESUPUESTO ORIGINAL.',
+      leyenda: '',
+      logoPath: '',
+      prefijoFolio: 'PRE',
     );
   }
 
@@ -53,21 +55,25 @@ class Configuracion {
       'telefono': telefono,
       'iva_porcentaje': ivaPorcentaje,
       'leyenda': leyenda,
+      'logo_path': logoPath,
+      'prefijo_folio': prefijoFolio,
     };
   }
 
   factory Configuracion.fromMap(Map<String, dynamic> map) {
     return Configuracion(
       id: (map['id'] as num?)?.toInt() ?? 1,
-      empresa: map['empresa'] as String,
-      responsable1: map['responsable1'] as String,
-      responsable2: map['responsable2'] as String,
-      rfc: map['rfc'] as String,
-      direccion: map['direccion'] as String,
-      correo: map['correo'] as String,
-      telefono: map['telefono'] as String,
-      ivaPorcentaje: (map['iva_porcentaje'] as num).toDouble(),
-      leyenda: map['leyenda'] as String,
+      empresa: (map['empresa'] as String?) ?? '',
+      responsable1: (map['responsable1'] as String?) ?? '',
+      responsable2: (map['responsable2'] as String?) ?? '',
+      rfc: (map['rfc'] as String?) ?? '',
+      direccion: (map['direccion'] as String?) ?? '',
+      correo: (map['correo'] as String?) ?? '',
+      telefono: (map['telefono'] as String?) ?? '',
+      ivaPorcentaje: (map['iva_porcentaje'] as num?)?.toDouble() ?? 16,
+      leyenda: (map['leyenda'] as String?) ?? '',
+      logoPath: (map['logo_path'] as String?) ?? '',
+      prefijoFolio: ((map['prefijo_folio'] as String?) ?? 'PRE').toUpperCase(),
     );
   }
 
@@ -81,6 +87,8 @@ class Configuracion {
     String? telefono,
     double? ivaPorcentaje,
     String? leyenda,
+    String? logoPath,
+    String? prefijoFolio,
   }) {
     return Configuracion(
       id: id,
@@ -93,6 +101,8 @@ class Configuracion {
       telefono: telefono ?? this.telefono,
       ivaPorcentaje: ivaPorcentaje ?? this.ivaPorcentaje,
       leyenda: leyenda ?? this.leyenda,
+      logoPath: logoPath ?? this.logoPath,
+      prefijoFolio: prefijoFolio ?? this.prefijoFolio,
     );
   }
 }

@@ -1,4 +1,5 @@
-import 'package:flutter/services.dart';
+import 'dart:io';
+import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -34,14 +35,19 @@ class PdfService {
     final configuracion = await DatabaseService.instance.obtenerConfiguracion();
 
     final pdf = pw.Document(
-      title: 'Presupuesto de carpintería',
+      title: 'Presupuesto',
       author: configuracion.empresa,
       creator: 'PresupuestoIA',
       subject: 'Presupuesto generado con PresupuestoIA',
     );
 
-    final logoBytes = await rootBundle.load('assets/images/logoROAL.jpeg');
-    final logo = pw.MemoryImage(logoBytes.buffer.asUint8List());
+    pw.ImageProvider? logo;
+    if (configuracion.logoPath.trim().isNotEmpty) {
+      final archivoLogo = File(configuracion.logoPath);
+      if (await archivoLogo.exists()) {
+        logo = pw.MemoryImage(await archivoLogo.readAsBytes());
+      }
+    }
     final fechaDocumento = fecha ?? _fechaActual();
 
     pdf.addPage(
@@ -92,7 +98,7 @@ class PdfService {
 
   static pw.Widget _encabezadoPrimeraPagina({
     required Configuracion configuracion,
-    required pw.ImageProvider logo,
+    required pw.ImageProvider? logo,
     required String folio,
     required String fecha,
     required String cliente,
@@ -156,12 +162,13 @@ class PdfService {
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.end,
                   children: [
-                    pw.Image(
-                      logo,
-                      width: 120,
-                      height: 58,
-                      fit: pw.BoxFit.contain,
-                    ),
+                    if (logo != null)
+                      pw.Image(
+                        logo,
+                        width: 120,
+                        height: 58,
+                        fit: pw.BoxFit.contain,
+                      ),
                     if (folio.trim().isNotEmpty) ...[
                       pw.SizedBox(height: 5),
                       pw.Text(
@@ -204,7 +211,7 @@ class PdfService {
           children: [
             pw.Expanded(
               child: pw.Text(
-                'PRESUPUESTO DE CARPINTERÍA',
+                'PRESUPUESTO',
                 textAlign: pw.TextAlign.center,
                 style: pw.TextStyle(
                   fontSize: 11,

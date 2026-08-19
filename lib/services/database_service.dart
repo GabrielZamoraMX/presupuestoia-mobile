@@ -28,7 +28,7 @@ class DatabaseService {
 
     return openDatabase(
       ruta,
-      version: 3,
+      version: 4,
       onCreate: _crearTablas,
       onUpgrade: _actualizarBaseDatos,
     );
@@ -78,7 +78,9 @@ class DatabaseService {
         correo TEXT NOT NULL,
         telefono TEXT NOT NULL,
         iva_porcentaje REAL NOT NULL,
-        leyenda TEXT NOT NULL
+        leyenda TEXT NOT NULL,
+        logo_path TEXT NOT NULL DEFAULT '',
+        prefijo_folio TEXT NOT NULL DEFAULT 'PRE'
       )
       ''');
 
@@ -112,7 +114,7 @@ class DatabaseService {
         if (folioActual == null || folioActual.trim().isEmpty) {
           await db.update(
             'presupuestos',
-            {'folio': _folioBase(id), 'version': 0},
+            {'folio': _folioBase(id, 'PRE'), 'version': 0},
             where: 'id = ?',
             whereArgs: [id],
           );
@@ -132,7 +134,9 @@ class DatabaseService {
           correo TEXT NOT NULL,
           telefono TEXT NOT NULL,
           iva_porcentaje REAL NOT NULL,
-          leyenda TEXT NOT NULL
+          leyenda TEXT NOT NULL,
+          logo_path TEXT NOT NULL DEFAULT '',
+          prefijo_folio TEXT NOT NULL DEFAULT 'PRE'
         )
         ''');
 
@@ -147,10 +151,24 @@ class DatabaseService {
         await db.insert('configuracion', Configuracion.defaults().toMap());
       }
     }
+
+    if (versionAnterior >= 3 && versionAnterior < 4) {
+      await db.execute(
+        "ALTER TABLE configuracion ADD COLUMN logo_path TEXT NOT NULL DEFAULT ''",
+      );
+      await db.execute(
+        "ALTER TABLE configuracion ADD COLUMN prefijo_folio TEXT NOT NULL DEFAULT 'PRE'",
+      );
+    }
   }
 
-  static String _folioBase(int id) {
-    return 'ROAL-${id.toString().padLeft(4, '0')}';
+  static String _prefijoSeguro(String prefijo) {
+    final limpio = prefijo.trim().toUpperCase().replaceAll(RegExp(r'[^A-Z]'), '');
+    return RegExp(r'^[A-Z]{3}$').hasMatch(limpio) ? limpio : 'PRE';
+  }
+
+  static String _folioBase(int id, String prefijo) {
+    return '${_prefijoSeguro(prefijo)}-${id.toString().padLeft(4, '0')}';
   }
 
   static String _folioConVersion(String folioActual, int version) {
@@ -165,6 +183,7 @@ class DatabaseService {
 
   Future<Presupuesto> guardarPresupuesto(Presupuesto presupuesto) async {
     final db = await database;
+    final configuracion = await obtenerConfiguracion();
 
     return db.transaction((txn) async {
       final datosPresupuesto = presupuesto.toMap();
@@ -175,7 +194,7 @@ class DatabaseService {
 
       final presupuestoId = await txn.insert('presupuestos', datosPresupuesto);
 
-      final folio = _folioBase(presupuestoId);
+      final folio = _folioBase(presupuestoId, configuracion.prefijoFolio);
 
       await txn.update(
         'presupuestos',
@@ -255,6 +274,7 @@ class DatabaseService {
     }
 
     final db = await database;
+    final configuracion = await obtenerConfiguracion();
 
     return db.transaction((txn) async {
       final actual = await txn.query(
@@ -270,7 +290,8 @@ class DatabaseService {
       }
 
       final folioActual =
-          (actual.first['folio'] as String?) ?? _folioBase(presupuesto.id!);
+          (actual.first['folio'] as String?) ??
+          _folioBase(presupuesto.id!, configuracion.prefijoFolio);
 
       final versionActual = (actual.first['version'] as num?)?.toInt() ?? 0;
 

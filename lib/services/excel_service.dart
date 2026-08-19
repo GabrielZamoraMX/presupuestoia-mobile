@@ -1,6 +1,6 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:excel_plus/excel_plus.dart';
-import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:share_plus/share_plus.dart';
@@ -82,18 +82,19 @@ class ExcelService {
       atencion: atencion,
     );
 
-    // Agregamos el logotipo que ya utiliza la app.
-    final logoData = await rootBundle.load('assets/images/logoROAL.jpeg');
-
-    sheet.insertImage(
-      logoData.buffer.asUint8List(
-        logoData.offsetInBytes,
-        logoData.lengthInBytes,
-      ),
-      anchor: CellIndex.indexByString('E1'),
-      width: 116,
-      height: 58,
-    );
+    // Inserta el logotipo configurado por el usuario, si existe.
+    if (configuracion.logoPath.trim().isNotEmpty) {
+      final archivoLogo = File(configuracion.logoPath);
+      if (await archivoLogo.exists()) {
+        final logoData = await archivoLogo.readAsBytes();
+        sheet.insertImage(
+          logoData,
+          anchor: CellIndex.indexByString('E1'),
+          width: 116,
+          height: 58,
+        );
+      }
+    }
 
     // Calcula las fórmulas antes de guardar para que Excel
     // abra mostrando los importes actualizados.
@@ -204,7 +205,7 @@ class ExcelService {
   }
 
   static void _configurarColumnas(Sheet sheet) {
-    // Proporciones tomadas del formato Excel de ROAL.
+    // Proporciones del formato de presupuesto.
     sheet.setColumnWidth(0, 6.3); // NO.
     sheet.setColumnWidth(1, 34.5); // CONCEPTO
     sheet.setColumnWidth(2, 10.2); // CANTIDAD
@@ -233,7 +234,7 @@ class ExcelService {
       textWrapping: TextWrapping.WrapText,
     );
 
-    // Datos ROAL, a la izquierda; logo a la derecha.
+    // Datos del negocio a la izquierda; logo a la derecha.
     sheet.merge(
       CellIndex.indexByString('A1'),
       CellIndex.indexByString('D1'),
@@ -274,7 +275,7 @@ class ExcelService {
     sheet.merge(
       CellIndex.indexByString('A3'),
       CellIndex.indexByString('F3'),
-      customValue: TextCellValue('PRESUPUESTO DE CARPINTERÍA'),
+      customValue: TextCellValue('PRESUPUESTO'),
     );
 
     sheet.setMergedCellStyle(
@@ -414,7 +415,7 @@ class ExcelService {
       cellStyle: estiloMoneda,
     );
 
-    // Total editable mediante fórmula, igual que en el archivo ROAL.
+    // Total editable mediante fórmula.
     sheet.updateCell(
       CellIndex.indexByColumnRow(columnIndex: 5, rowIndex: rowIndex),
       FormulaCellValue('C$fila*E$fila'),
